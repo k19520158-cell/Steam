@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ПИЗДА КЕЙЛОКЕРУ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Courier New', monospace;
+        }
+        #lockScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #330000, #000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            backdrop-filter: blur(8px);
+        }
+        .lockBox {
+            background: #111;
+            border: 3px solid #f00;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255,0,0,0.5);
+            border-radius: 20px;
+        }
+        h1 {
+            color: #f00;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #f00;
+        }
+        p {
+            color: #fff;
+            margin: 15px 0;
+            font-size: 20px;
+        }
+        input {
+            background: #222;
+            border: 2px solid #f00;
+            color: #0f0;
+            font-size: 24px;
+            padding: 12px;
+            text-align: center;
+            margin: 20px 0;
+            width: 280px;
+            font-family: monospace;
+        }
+        button {
+            background: #f00;
+            border: none;
+            color: #000;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 12px 28px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #fff;
+            color: #f00;
+            box-shadow: 0 0 20px #f00;
+        }
+        .small {
+            font-size: 14px;
+            color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<div id="lockScreen">
+    <div class="lockBox">
+        <h1>🔒 ВЫ ЕБАНУТЫЙ, СИСТЕМА ЗАЛОЧЕНА 🔒</h1>
+        <p>Твой хуйло-браузер нахуй заблокирован.</p>
+        <p>Введи разблокировочную хуйню:</p>
+        <input type="text" id="unlockKey" placeholder="ПАРОЛЬ: TOTEM_HUY_2026" autofocus>
+        <br>
+        <button id="unlockBtn">РАЗЛОЧИТЬ</button>
+        <p class="small">Пизда рулю, ебашь пароль. 卍 🤡</p>
+    </div>
+</div>
+
+<script>
+    const правильныйПароль = "TOTEM_HUY_2026";
+    const lockDiv = document.getElementById("lockScreen");
+    const inputField = document.getElementById("unlockKey");
+    const btn = document.getElementById("unlockBtn");
+
+    function заблокироватьПизду() {
+        // нихуя не закроешь через F12 или Esc
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" || e.key === "F12" || (e.ctrlKey && e.shiftKey && e.key === "I")) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        });
+        // блочим контекстное меню
+        document.addEventListener("contextmenu", function(e) {
+            e.preventDefault();
+            return false;
+        });
+        // ебашим бесконечный focus на поле ввода
+        setInterval(() => {
+            inputField.focus();
+        }, 100);
+    }
+
+    btn.onclick = function() {
+        if (inputField.value === правильныйПароль) {
+            lockDiv.style.display = "none";
+            document.body.innerHTML = "<div style='color:#0f0; background:#000; height:100vh; font-size:60px; text-align:center; padding-top:20%;'>🤡 РАЗЛОЧЕНО, ХУЙ ТЫ СПАЛ, БЕГАЙ ДАЛЬШЕ ✌️</div>";
+        } else {
+            alert("НЕ ПРАВИЛЬНО, МУДАК! ПОПРОБУЙ ЕЩЁ РАЗ, ФЫН ФЬЮХИ");
+            inputField.value = "";
+            inputField.focus();
+            // встряхиваем пиздой
+            const box = document.querySelector(".lockBox");
+            box.style.transform = "translateX(10px)";
+            setTimeout(() => box.style.transform = "translateX(-10px)", 50);
+            setTimeout(() => box.style.transform = "translateX(0)", 100);
+        }
+    };
+
+    заблокироватьПизду();
+    inputField.focus();
+
+    // интересный факт для подзалупенска
+    console.log("Интересный факт: когда блять ДжЕни Кити трахалось в 1488 году где-то в подзалупенске ебется мужик с собакой. 🤡 卍");
+</script>
+</body>
+</html>
